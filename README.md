@@ -20,27 +20,11 @@
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
 
-</div>
+<br /><br />
 
-### About Me
+<img src="./assets/about-values-crimson.svg" width="100%" alt="About Me and What I Value" />
 
-- **Name:** Federico Justian Wijono *(Fico)* — `he/him`
-- **Location:** West Jakarta, Indonesia 🇮🇩
-- **Education:** Master of Computer Science (Master Track) — **BINUS University**
-- **Focus:** Frontend precision, Fullstack delivery, Cross-Platform Mobile *(Flutter & Swift)*
-- **Next Target:** Apple Developer Academy — Cohort 2028
-- **Certification:** NVIDIA Deep Learning Fundamentals *(2025)*
-- **Languages:** Indonesian *(Native)* · English *(Upper-Intermediate)* · Mandarin *(Basic)*
-- **Outside Code:** BINUS Volleyball Setter · Piano · Sound System, Stage Lighting & OBS
-
-### What I Value
-
-- **Clarity over cleverness** — clean, readable code always outlasts fragile shortcuts.
-- **Design before code** — clear architecture, data modeling, and edge cases first.
-- **Strong fundamentals** — verify against official docs and real tests, never blind assumptions.
-- **Direct teamwork** — honest feedback, calm execution under pressure, and shared ownership.
-
-<br />
+<br /><br />
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
 
@@ -96,8 +80,6 @@
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
 
-<div align="center">
-
 ### Endorse a Skill
 
 <sub>Click any badge below to add +1 (auto-updates via GitHub Actions)</sub>
@@ -113,5 +95,11 @@
   <a href="https://github.com/federicojw/federicojw/issues/new?title=endorse%3A+Mobile&body=Click+%22Create%22+to+endorse+Mobile!"><img src="https://img.shields.io/badge/%2B1_Mobile-1-B91C1C?style=for-the-badge&logo=flutter&logoColor=EF4444&labelColor=111111" alt="Endorse Mobile" /></a>
 </p>
 <!-- ENDORSE_END -->
+
+<br />
+
+<a href="https://federicojw.my.id">
+  <img src="./assets/footer-crimson-binary.svg" width="100%" alt="Federico Justian Wijono Footer" />
+</a>
 
 </div>
