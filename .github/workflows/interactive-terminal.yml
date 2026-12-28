@@ -1,0 +1,110 @@
+name: Interactive Profile Terminal (Endorse & Ping)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  process-interaction:
+    runs-on: ubuntu-latest
+    if: startsWith(github.event.issue.title, 'endorse:') || startsWith(github.event.issue.title, 'ping:')
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+
+      - name: Safely update README.md
+        id: update
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const title = (process.env.ISSUE_TITLE || "").trim();
+            const user = (process.env.ISSUE_USER || "guest").replace(/[^a-zA-Z0-9-]/g, "");
+            let readme = fs.readFileSync("README.md", "utf8");
+            let reply = "";
+
+            if (title.toLowerCase().startsWith("endorse:")) {
+              const allowed = ["TypeScript", "React", "Fullstack", "UI_Craft", "Mobile"];
+              const rawSkill = title.slice(8).trim().replace(/\s+/g, "_");
+              const skill = allowed.find(s => s.toLowerCase() === rawSkill.toLowerCase());
+              if (!skill) {
+                console.log("Ignored unknown skill:", rawSkill);
+                process.exit(0);
+              }
+              const blockRe = /(<!-- ENDORSE_START -->)([\s\S]*?)(<!-- ENDORSE_END -->)/;
+              const match = readme.match(blockRe);
+              if (!match) process.exit(0);
+
+              const badgeRe = new RegExp(`(%2B1_${skill}-)(\\d+)(-)`);
+              const updatedBlock = match[2].replace(badgeRe, (_, pre, num, post) => `${pre}${Number(num) + 1}${post}`);
+              if (updatedBlock === match[2]) process.exit(0);
+
+              readme = readme.replace(blockRe, `$1${updatedBlock}$3`);
+              fs.writeFileSync("README.md", readme, "utf8");
+              reply = `Thanks @${user}! +1 endorsement for **${skill.replace("_", " ")}** has been applied to the live README.`;
+            } else if (title.toLowerCase().startsWith("ping:")) {
+              const cleanMsg = title
+                .slice(5)
+                .replace(/[\r\n`|<>[\]\\]/g, "")
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, 80);
+
+              if (!cleanMsg) process.exit(0);
+
+              const blockRe = /(<!-- SIGNAL_LOG_START -->)([\s\S]*?)(<!-- SIGNAL_LOG_END -->)/;
+              const match = readme.match(blockRe);
+              if (!match) process.exit(0);
+
+              const today = new Date().toISOString().slice(0, 10);
+              const lines = match[2].trim().split("\n");
+              const header = lines.slice(0, 2);
+              const existingRows = lines.slice(2).filter(l => l.trim().startsWith("|"));
+              const newRow = `| \`${today}\` | \`@${user}\` | \`${cleanMsg}\` |`;
+              const updatedRows = [newRow, ...existingRows].slice(0, 8);
+              const newBlock = `\n${header.join("\n")}\n${updatedRows.join("\n")}\n`;
+
+              readme = readme.replace(blockRe, `$1${newBlock}$3`);
+              fs.writeFileSync("README.md", readme, "utf8");
+              reply = `Signal received, @${user}! Your message is now live on the profile terminal.`;
+            }
+
+            if (reply) {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=true\nreply=${reply}\n`);
+            }
+          '
+
+      - name: Commit updated README
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore(profile): interactive terminal update"
+          git push
+
+      - name: Reply and close issue
+        if: steps.update.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        env:
+          REPLY_BODY: ${{ steps.update.outputs.reply }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: process.env.REPLY_BODY
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });

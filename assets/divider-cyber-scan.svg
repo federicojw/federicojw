@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="100%" height="28" role="img" aria-label="Cyber Matrix Stream Divider">
+  <defs>
+    <linearGradient id="cyLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#bb9af7" stop-opacity="1" />
+      <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#bb9af7" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="cyPulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#bb9af7" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, ui-monospace, monospace; font-size: 10px; fill: #38bdf8; opacity: 0.85; letter-spacing: 3px; }
+      .pulseBar { animation: scanX 3.2s ease-in-out infinite; }
+      @keyframes scanX {
+        0% { transform: translateX(-240px); }
+        100% { transform: translateX(1200px); }
+      }
+    </style>
+  </defs>
+  <rect x="0" y="13" width="1200" height="2" fill="url(#cyLine)" />
+  <rect x="0" y="12" width="220" height="4" rx="2" fill="url(#cyPulse)" class="pulseBar" />
+  <rect x="425" y="4" width="350" height="20" rx="4" fill="#0d1117" stroke="#38bdf8" stroke-opacity="0.45" />
+  <text x="600" y="17" text-anchor="middle" class="mono">SYS::STREAM // 0x46 0x49 0x43 0x4F // OK</text>
+</svg>
