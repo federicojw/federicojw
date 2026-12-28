@@ -1,4 +1,4 @@
-name: Generate Snake & 3D Contributions
+name: Generate Contribution Snake
 
 on:
   schedule:
@@ -25,17 +25,6 @@ jobs:
           outputs: |
             dist/snake-crimson.svg?color_snake=#ef4444&color_dots=#161b22,#450a0a,#7f1d1d,#b91c1c,#ef4444
             dist/snake-cyber.svg?color_snake=#38bdf8&color_dots=#161b22,#1e293b,#1d4ed8,#7aa2f7,#bb9af7
-
-      - name: Generate 3D Isometric Contribution Cityscape
-        uses: yoshi389111/github-profile-3d-contrib@0.7.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-
-      - name: Bundle 3D SVGs into dist
-        run: |
-          mkdir -p dist/profile-3d-contrib
-          cp -r profile-3d-contrib/*.svg dist/profile-3d-contrib/
 
       - name: Publish SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4
