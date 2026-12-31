@@ -5,7 +5,7 @@
 </a>
 
 <a href="https://federicojw.my.id">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&duration=2500&pause=850&color=EF4444&center=true&vCenter=true&width=640&lines=Design+first.+Clean+code.+Built+to+last.;Master+of+Computer+Science+%40+BINUS+University;Frontend+Craft+%E2%80%A2+Fullstack+Systems+%E2%80%A2+Mobile+Apps" alt="Typing Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&duration=2500&pause=850&color=EF4444&center=true&vCenter=true&width=640&lines=Design+first.+Clean+code.+Built+to+last.;Master+of+Computer+Science+%40+BINUS+University;Software+Engineer+%E2%80%A2+Fullstack+Developer+%E2%80%A2+Web+Dev" alt="Typing Subtitle" />
 </a>
 
 <br />
