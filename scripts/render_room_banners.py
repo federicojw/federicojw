@@ -405,10 +405,10 @@ class VoxelRoomClean:
 
         # ------------------------------------------------------------------
         # STATION POSES:
-        #   - code / game_pc / read -> 180° BACK VIEW (facing monitors / bookshelf!)
-        #   - sofa_chill            -> FRONT VIEW (chilling relaxed on sofa!)
+        #   - code / game_pc        -> 180° BACK VIEW (facing monitors!)
+        #   - read / sofa_chill     -> FRONT VIEW (holding open book / chilling!)
         # ------------------------------------------------------------------
-        facing_back = action in ("read", "code", "game_pc")
+        facing_back = action in ("code", "game_pc")
 
         # Legs (hidden behind solid chair when seated rear-view at PC!)
         if action in ("code", "game_pc"):
@@ -436,11 +436,27 @@ class VoxelRoomClean:
 
         # Arms + action props
         if action == "read":
-            # Back view looking at bookshelf: relaxed arms at sides, right hand raised browsing a book!
-            browse = 0.05 * math.sin(fi * 0.45)
-            self.box(draw, x - 0.46, y + 0.02, hip_z + 0.18, 0.14, 0.28, 0.56, self.hoodie)
-            self.box(draw, x + 0.32, y - 0.14, hip_z + 0.52 + browse, 0.14, 0.30, 0.42, self.hoodie)
-            self.box(draw, x + 0.32, y - 0.26, hip_z + 0.88 + browse, 0.14, 0.14, 0.14, skin)
+            # Front view holding a clear open book in front of chest + floating language words!
+            self.box(draw, x - 0.44, y + 0.08, hip_z + 0.24, 0.16, 0.34, 0.22, self.hoodie)
+            self.box(draw, x + 0.28, y + 0.08, hip_z + 0.24, 0.16, 0.34, 0.22, self.hoodie)
+            # Crimson book cover base + crisp white open pages + center spine
+            self.box(draw, x - 0.34, y + 0.36, hip_z + 0.20, 0.68, 0.16, 0.34, scale(self.accent, 0.78))
+            self.box(draw, x - 0.30, y + 0.39, hip_z + 0.23, 0.60, 0.15, 0.28, hex_rgb("#f8fafc"))
+            self.box(draw, x - 0.02, y + 0.40, hip_z + 0.22, 0.04, 0.16, 0.30, hex_rgb("#64748b"))
+
+            # Floating programming language words rising like sleeping Zzz!
+            lang_words = ("TS", "React", "JS", "Python", "Java", "SQL", "Next", "C++", "Flutter")
+            for wi in range(3):
+                cycle = (fi * 0.75 + wi * 18) % 54
+                frac = cycle / 54.0
+                word = lang_words[(wi * 3 + (fi // 54)) % len(lang_words)]
+                wx_off = math.sin(fi * 0.14 + wi * 2.1) * 0.35 + (wi - 1) * 0.65
+                wp = self.proj(x + wx_off, y + 0.15, hip_z + 2.35 + frac * 1.45)
+                fade = max(0.0, min(1.0, (1.0 - frac) * 1.4))
+                wcol = mix(self.wall_lit, self.accent2 if wi % 2 == 0 else (248, 250, 252), fade)
+                # Subtle dark outline shadow so words pop over colorful books
+                draw.text((wp[0] - 7, wp[1] + 1), word, fill=(10, 8, 12))
+                draw.text((wp[0] - 8, wp[1]), word, fill=wcol)
         elif action in ("code", "game_pc"):
             # Arms raised forward onto the desk keyboard (top of desk z=1.54!)
             typing = 0.04 * math.sin(fi * 1.0)
