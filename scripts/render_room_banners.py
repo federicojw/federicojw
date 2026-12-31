@@ -352,7 +352,7 @@ class VoxelRoomClean:
         elif action == "sofa_chill":
             y = 1.12
         elif action == "read":
-            y = 1.56
+            y = 1.84  # Clean gap in front of bookshelf — zero clipping!
         elif action == "walk":
             y = 2.68  # Open floor aisle in front of chair & desk — zero clipping!
 
@@ -410,8 +410,10 @@ class VoxelRoomClean:
         # ------------------------------------------------------------------
         facing_back = action in ("read", "code", "game_pc")
 
-        # Legs
-        if sitting:
+        # Legs (hidden behind solid chair when seated rear-view at PC!)
+        if action in ("code", "game_pc"):
+            pass  # Seated behind chair backrest — legs are naturally occluded by the chair!
+        elif sitting:
             self.box(draw, x - 0.24, y - 0.14, 0.06, 0.22, 0.26, 0.62, pants)
             self.box(draw, x + 0.04, y - 0.14, 0.06, 0.22, 0.26, 0.62, pants)
             self.box(draw, x - 0.24, y + 0.06, 0.00, 0.22, 0.30, 0.16, shoe)
@@ -434,9 +436,11 @@ class VoxelRoomClean:
 
         # Arms + action props
         if action == "read":
-            self.box(draw, x - 0.40, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
-            self.box(draw, x + 0.24, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
-            self.box(draw, x - 0.26, y - 0.36, hip_z + 0.32, 0.52, 0.14, 0.28, hex_rgb("#f8fafc"))
+            # Back view looking at bookshelf: relaxed arms at sides, right hand raised browsing a book!
+            browse = 0.05 * math.sin(fi * 0.45)
+            self.box(draw, x - 0.46, y + 0.02, hip_z + 0.18, 0.14, 0.28, 0.56, self.hoodie)
+            self.box(draw, x + 0.32, y - 0.14, hip_z + 0.52 + browse, 0.14, 0.30, 0.42, self.hoodie)
+            self.box(draw, x + 0.32, y - 0.26, hip_z + 0.88 + browse, 0.14, 0.14, 0.14, skin)
         elif action in ("code", "game_pc"):
             # Arms raised forward onto the desk keyboard (top of desk z=1.54!)
             typing = 0.04 * math.sin(fi * 1.0)
