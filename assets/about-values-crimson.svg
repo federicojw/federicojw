@@ -118,23 +118,20 @@
       <line x1="24" y1="58" x2="532" y2="58" stroke="#ef4444" stroke-opacity="0.24" stroke-width="1" />
 
       <g class="sans" transform="translate(24, 90)">
-        <text x="0" y="0" class="lbl">Name</text>
-        <text x="108" y="0" class="val">Federico Justian Wijono (Fico) · he/him</text>
+        <text x="0" y="4" class="lbl">Name</text>
+        <text x="108" y="4" class="val">Federico Justian Wijono (Fico) · he/him</text>
 
-        <text x="0" y="39" class="lbl">Location</text>
-        <text x="108" y="39" class="val">West Jakarta, Indonesia</text>
+        <text x="0" y="50" class="lbl">Location</text>
+        <text x="108" y="50" class="val">West Jakarta, Indonesia</text>
 
-        <text x="0" y="78" class="lbl">Education</text>
-        <text x="108" y="78" class="val">Master of Computer Science (Master Track) — BINUS</text>
+        <text x="0" y="96" class="lbl">Education</text>
+        <text x="108" y="96" class="val">Master of Computer Science (Master Track) — BINUS</text>
 
-        <text x="0" y="117" class="lbl">Focus</text>
-        <text x="108" y="117" class="val">Software Engineering · Fullstack · Web &amp; Mobile</text>
+        <text x="0" y="142" class="lbl">Focus</text>
+        <text x="108" y="142" class="val">Software Engineering · Fullstack · Web &amp; Mobile</text>
 
-        <text x="0" y="156" class="lbl">Certified</text>
-        <text x="108" y="156" class="val">NVIDIA Deep Learning Fundamentals (2025)</text>
-
-        <text x="0" y="195" class="lbl">Languages</text>
-        <text x="108" y="195" class="val">Indonesian · English · Mandarin (Basic)</text>
+        <text x="0" y="188" class="lbl">Languages</text>
+        <text x="108" y="188" class="val">Indonesian · English · Mandarin (Basic)</text>
 
         <text x="0" y="234" class="lbl">Outside Code</text>
         <text x="108" y="234" class="val">BINUS Volleyball Setter · Piano · Stage Lighting &amp; OBS</text>
