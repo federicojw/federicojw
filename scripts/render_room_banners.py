@@ -547,17 +547,44 @@ class VoxelRoomClean:
         self.box(draw, 11.4, 0.3, 0.0, 0.22, 1.45, 1.38, hex_rgb("#18181b"))
         self.box(draw, 7.4, 0.2, 1.38, 4.4, 1.7, 0.16, self.wood)
         self.box(draw, 7.45, 1.88, 1.36, 4.3, 0.05, 0.06, self.accent, emissive=True)
-        glow_col = self.accent2 if action == "game_pc" else hex_rgb("#38bdf8")
-        if action == "game_pc" and fi % 6 < 3:
-            glow_col = self.accent
-        self.box(draw, 8.15, 0.50, 1.54, 1.45, 0.14, 1.12, hex_rgb("#111827"))
-        self.box(draw, 8.22, 0.63, 1.62, 1.31, 0.03, 0.96, hex_rgb("#0f172a"), emissive=True)
-        for li in range(4):
-            lw = 0.35 + 0.6 * ((math.sin(fi * 0.32 + li * 1.9) + 1) / 2)
-            self.box(draw, 8.32, 0.66, 2.38 - li * 0.20, lw, 0.02, 0.09, glow_col, emissive=True)
-        self.box(draw, 9.75, 0.50, 1.54, 1.35, 0.14, 1.02, hex_rgb("#111827"))
-        self.box(draw, 9.82, 0.63, 1.62, 1.21, 0.03, 0.86, hex_rgb("#0f172a"), emissive=True)
-        self.box(draw, 9.95, 0.66, 1.90, 0.90, 0.02, 0.42, mix(self.accent, (15, 23, 42), 0.35), emissive=True)
+        # Dual monitors with scrolling syntax-highlighted code lines!
+        code_colors = [
+            hex_rgb("#4ade80"),  # green (strings/funcs)
+            hex_rgb("#facc15"),  # yellow (numbers/types)
+            hex_rgb("#f87171"),  # red (keywords)
+            hex_rgb("#e2e8f0"),  # white (vars/text)
+            hex_rgb("#38bdf8"),  # cyan (imports/props)
+            hex_rgb("#c084fc"),  # purple (control flow)
+        ]
+
+        def draw_code_screen(mx: float, mz: float, mw: float, mh: float, seed_off: int, speed: float) -> None:
+            # Outer monitor bezel & dark editor screen
+            self.box(draw, mx, 0.50, mz, mw + 0.14, 0.14, mh + 0.16, hex_rgb("#111827"))
+            self.box(draw, mx + 0.07, 0.63, mz + 0.08, mw, 0.03, mh, hex_rgb("#0b0f19"), emissive=True)
+            rows = 8
+            row_step = (mh - 0.12) / rows
+            scroll = (fi * speed + seed_off) % (rows * 2)
+            for ri in range(rows):
+                line_id = int(ri + scroll) % 16
+                rz = mz + mh - 0.12 - ri * row_step
+                indent = ((line_id * 3) % 3) * 0.10
+                x_cur = mx + 0.14 + indent
+                # 2–3 colored token segments per code line
+                segs = 2 + (line_id % 2)
+                for si in range(segs):
+                    seg_w = 0.14 + ((line_id * 7 + si * 5 + seed_off) % 4) * 0.07
+                    if x_cur + seg_w > mx + mw:
+                        seg_w = max(0.06, mx + mw - x_cur - 0.02)
+                    if seg_w <= 0.06:
+                        break
+                    col = code_colors[(line_id + si * 2 + seed_off) % len(code_colors)]
+                    if action == "game_pc" and seed_off > 0:
+                        col = self.accent if (fi + ri + si) % 3 == 0 else hex_rgb("#facc15")
+                    self.box(draw, x_cur, 0.66, rz, seg_w, 0.02, 0.055, col, emissive=True)
+                    x_cur += seg_w + 0.06
+
+        draw_code_screen(8.15, 1.54, 1.31, 0.96, seed_off=0, speed=0.22)
+        draw_code_screen(9.75, 1.54, 1.21, 0.86, seed_off=5, speed=0.16)
         # Mechanical keyboard & mouse on desk right in front of chair
         self.box(draw, 8.85, 1.32, 1.54, 1.32, 0.38, 0.06, hex_rgb("#1f2937"))
         kb_glow = self.accent if action == "game_pc" else hex_rgb("#38bdf8")
