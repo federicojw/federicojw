@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://federicojw.my.id">
-  <img src="https://raw.githubusercontent.com/federicojw/federicojw/main/assets/room-demos/room-02-voxel-3d-sunset.gif" width="100%" alt="3D Voxel Room — Cozy Sunset (Sore Cerah WIB)" />
+  <img src="https://raw.githubusercontent.com/federicojw/federicojw/main/assets/room-demos/room-03-pixel-studio-navy.gif" width="100%" alt="2.5D Pixel Studio — Navy Night (Ala TikTok GitSkins)" />
 </a>
 
 <br />
