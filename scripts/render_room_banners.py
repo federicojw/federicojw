@@ -90,29 +90,28 @@ def build_random_seamless_timeline(rng: random.Random) -> List[Tuple[float, str,
     route = ["bed"] + others + ["bed"]
 
     timeline: List[Tuple[float, str, int]] = []
-    # Average relaxed speed: ~0.22 world units per frame @ 12 fps (~2.6 units/sec)
-    speed_per_frame = 0.22
+    # Relaxed strolling speed @ 8 fps (~2.2 world units/sec)
+    speed_per_frame = 0.28
 
     for idx in range(len(route) - 1):
         curr = route[idx]
         nxt = route[idx + 1]
 
-        # Stay & perform station action calmly
+        # Stay & perform station action calmly for 5–6 seconds (40–48 frames @ 8fps)
         if curr == "bed":
-            for _ in range(20):
+            for _ in range(48):
                 timeline.append((STATION_X["bed"], "sleep", 1))
         elif curr == "bookshelf":
-            for _ in range(22):
+            for _ in range(48):
                 timeline.append((STATION_X["bookshelf"], "read", 1))
         elif curr == "desk":
-            # Coding, then gaming with headset!
-            for _ in range(20):
+            for _ in range(48):
                 timeline.append((STATION_X["desk"], "code", 1))
-            for _ in range(18):
+            for _ in range(44):
                 timeline.append((STATION_X["desk"], "game_pc", 1))
         elif curr == "sofa":
-            for _ in range(22):
-                timeline.append((STATION_X["sofa"], "controller", -1))
+            for _ in range(48):
+                timeline.append((STATION_X["sofa"], "sofa_chill", 1))
 
         # Smooth, relaxed walk segment from curr -> nxt
         x0 = STATION_X[curr]
@@ -122,7 +121,6 @@ def build_random_seamless_timeline(rng: random.Random) -> List[Tuple[float, str,
         walk_frames = max(14, int(round(dist / speed_per_frame)))
         for i in range(walk_frames):
             t = i / max(1, walk_frames - 1)
-            # Smoothstep ease-in-out
             et = t * t * (3 - 2 * t)
             timeline.append((x0 + (x1 - x0) * et, "walk", face))
 
@@ -328,7 +326,7 @@ class VoxelRoomClean:
         comp = Image.alpha_composite(base.convert("RGBA"), beam)
         base.paste(comp.convert("RGB"))
 
-    def draw_character(self, draw: ImageDraw.ImageDraw, x: float, action: str, fi: int) -> None:
+    def draw_character(self, draw: ImageDraw.ImageDraw, x: float, action: str, face: int, fi: int) -> None:
         skin = hex_rgb("#f1c29b")
         hair = hex_rgb("#1a1314")
         pants = hex_rgb("#334155")
@@ -339,7 +337,6 @@ class VoxelRoomClean:
         if action == "sleep":
             self.box(draw, 1.05, 1.35, 0.72, 0.68, 0.65, 0.62, hair)
             self.box(draw, 1.15, 1.42, 0.74, 0.50, 0.56, 0.40, skin)
-            # Soft breathing rise on blanket
             breath = 0.03 * math.sin(fi * 0.22)
             self.box(draw, 1.72, 1.05, 0.68, 1.60, 1.55, 0.44 + breath, mix(self.accent, (30, 26, 36), 0.52))
             for zi in range(3):
@@ -352,7 +349,7 @@ class VoxelRoomClean:
         # Position refinements for seated / standing stations
         if action in ("code", "game_pc"):
             y = 1.68
-        elif action == "sofa" or action == "controller":
+        elif action == "sofa_chill":
             y = 1.38
         elif action == "read":
             y = 1.66
@@ -361,10 +358,55 @@ class VoxelRoomClean:
         sp = self.proj(x, y + 0.22, 0.01)
         draw.ellipse([sp[0] - 20, sp[1] - 6, sp[0] + 20, sp[1] + 6], fill=scale(self.floor_b, 0.44))
 
-        bob = 0.055 * abs(math.sin(fi * 0.48)) if action == "walk" else 0.018 * math.sin(fi * 0.20)
-        leg_swing = 0.20 * math.sin(fi * 0.48) if action == "walk" else 0.0
-        sitting = action in ("code", "game_pc", "controller")
+        bob = 0.055 * abs(math.sin(fi * 0.62)) if action == "walk" else 0.018 * math.sin(fi * 0.20)
+        stride = 0.24 * math.sin(fi * 0.62) if action == "walk" else 0.0
+        sitting = action in ("code", "game_pc", "sofa_chill")
         hip_z = 0.68 if sitting else 0.85 + bob
+
+        # ------------------------------------------------------------------
+        # SIDE-PROFILE WALK (90° right when face=+1, 90° left when face=-1)
+        # ------------------------------------------------------------------
+        if action == "walk":
+            # Striding legs along X axis
+            self.box(draw, x - 0.12 - stride, y + 0.02, 0.14, 0.24, 0.26, 0.72, scale(pants, 0.82))
+            self.box(draw, x - 0.12 - stride, y + 0.02, 0.00, 0.28 + (0.04 if face > 0 else 0), 0.26, 0.16, shoe)
+            self.box(draw, x - 0.12 + stride, y + 0.16, 0.14, 0.24, 0.26, 0.72, pants)
+            shoe_x = x - 0.12 + stride - (0.06 if face < 0 else 0.0)
+            self.box(draw, shoe_x, y + 0.16, 0.00, 0.30, 0.26, 0.16, shoe)
+
+            # Side-profile torso
+            self.box(draw, x - 0.22, y - 0.04, hip_z, 0.44, 0.48, 0.82, self.hoodie)
+            # Small glowing logo stripe on leading side edge
+            lx = x + (0.20 if face > 0 else -0.24)
+            self.box(draw, lx, y + 0.10, hip_z + 0.36, 0.05, 0.20, 0.18, self.accent, emissive=True)
+
+            # Swinging arm on camera-facing side
+            arm_x = x - 0.10 - stride * 0.85
+            self.box(draw, arm_x, y + 0.38, hip_z + 0.16, 0.18, 0.14, 0.60, scale(self.hoodie, 1.08))
+            self.box(draw, arm_x + 0.02, y + 0.40, hip_z + 0.06, 0.14, 0.12, 0.12, skin)
+
+            # Head in crisp side profile (hair wraps back of head, eye on leading side!)
+            hz = hip_z + 0.84
+            self.box(draw, x - 0.30, y - 0.10, hz, 0.60, 0.62, 0.72, skin)
+            # Top hair cap
+            self.box(draw, x - 0.33, y - 0.13, hz + 0.46, 0.66, 0.66, 0.28, hair)
+            # Back-of-head hair opposite walking direction
+            if face > 0:
+                self.box(draw, x - 0.33, y - 0.13, hz + 0.06, 0.24, 0.66, 0.46, hair)
+                eye_x = x + 0.14
+            else:
+                self.box(draw, x + 0.09, y - 0.13, hz + 0.06, 0.24, 0.66, 0.46, hair)
+                eye_x = x - 0.22
+            if fi % 28 != 0:
+                self.box(draw, eye_x, y + 0.51, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
+            return
+
+        # ------------------------------------------------------------------
+        # STATION POSES:
+        #   - code / game_pc / read -> 180° BACK VIEW (facing monitors / bookshelf!)
+        #   - sofa_chill            -> FRONT VIEW (chilling relaxed on sofa!)
+        # ------------------------------------------------------------------
+        facing_back = action in ("read", "code", "game_pc")
 
         # Legs
         if sitting:
@@ -373,55 +415,46 @@ class VoxelRoomClean:
             self.box(draw, x - 0.24, y + 0.06, 0.00, 0.22, 0.30, 0.16, shoe)
             self.box(draw, x + 0.04, y + 0.06, 0.00, 0.22, 0.30, 0.16, shoe)
         else:
-            self.box(draw, x - 0.22 + leg_swing, y, 0.14, 0.22, 0.30, 0.72, pants)
-            self.box(draw, x + 0.02 - leg_swing, y, 0.14, 0.22, 0.30, 0.72, pants)
-            self.box(draw, x - 0.22 + leg_swing, y, 0.00, 0.22, 0.36, 0.16, shoe)
-            self.box(draw, x + 0.02 - leg_swing, y, 0.00, 0.22, 0.36, 0.16, shoe)
+            self.box(draw, x - 0.22, y, 0.14, 0.22, 0.30, 0.72, pants)
+            self.box(draw, x + 0.02, y, 0.14, 0.22, 0.30, 0.72, pants)
+            self.box(draw, x - 0.22, y, 0.00, 0.22, 0.36, 0.16, shoe)
+            self.box(draw, x + 0.02, y, 0.00, 0.22, 0.36, 0.16, shoe)
 
         # Hoodie torso
         self.box(draw, x - 0.32, y - 0.08, hip_z, 0.64, 0.44, 0.82, self.hoodie)
-        facing_back = action in ("read", "code", "game_pc", "controller")
         if facing_back:
-            # Back of hoodie: folded hood collar + subtle crimson spine accent
+            # Back of hoodie: folded hood collar + subtle crimson spine emblem
             self.box(draw, x - 0.24, y + 0.34, hip_z + 0.64, 0.48, 0.08, 0.16, scale(self.hoodie, 0.78))
             self.box(draw, x - 0.07, y + 0.35, hip_z + 0.34, 0.14, 0.03, 0.16, scale(self.accent, 0.85), emissive=True)
         else:
-            # Front chest emblem when walking
+            # Relaxed front chest emblem (sofa chill!)
             self.box(draw, x - 0.10, y + 0.35, hip_z + 0.36, 0.20, 0.04, 0.20, self.accent, emissive=True)
 
         # Arms + action props
         if action == "read":
-            # Facing bookshelf, holding open book gently toward shelf
             self.box(draw, x - 0.40, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
             self.box(draw, x + 0.24, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
             self.box(draw, x - 0.26, y - 0.36, hip_z + 0.32, 0.52, 0.14, 0.28, hex_rgb("#f8fafc"))
         elif action in ("code", "game_pc"):
-            # Arms reaching forward onto the desk keyboard (toward back wall!)
             typing = 0.045 * math.sin(fi * 1.1)
             self.box(draw, x - 0.38, y - 0.36, hip_z + 0.36 + typing, 0.16, 0.36, 0.18, self.hoodie)
             self.box(draw, x + 0.22, y - 0.36, hip_z + 0.36 - typing, 0.16, 0.36, 0.18, self.hoodie)
             self.box(draw, x - 0.34, y - 0.48, hip_z + 0.36 + typing, 0.14, 0.14, 0.14, skin)
             self.box(draw, x + 0.20, y - 0.48, hip_z + 0.36 - typing, 0.14, 0.14, 0.14, skin)
-        elif action == "controller":
-            # Facing the wall TV while holding glowing controller in front of him
-            self.box(draw, x - 0.38, y - 0.26, hip_z + 0.28, 0.16, 0.30, 0.18, self.hoodie)
-            self.box(draw, x + 0.22, y - 0.26, hip_z + 0.28, 0.16, 0.30, 0.18, self.hoodie)
-            self.box(draw, x - 0.20, y - 0.36, hip_z + 0.28, 0.42, 0.14, 0.14, hex_rgb("#111827"))
-        else:
-            arm_sw = -leg_swing * 0.85
-            self.box(draw, x - 0.48 + arm_sw, y, hip_z + 0.16, 0.16, 0.28, 0.62, self.hoodie)
-            self.box(draw, x + 0.32 - arm_sw, y, hip_z + 0.16, 0.16, 0.28, 0.62, self.hoodie)
+        elif action == "sofa_chill":
+            # Arms resting casually on sofa/lap — super relaxed!
+            self.box(draw, x - 0.46, y + 0.02, hip_z + 0.14, 0.16, 0.34, 0.52, self.hoodie)
+            self.box(draw, x + 0.30, y + 0.02, hip_z + 0.14, 0.16, 0.34, 0.52, self.hoodie)
 
-        # Head + hair (full back-of-head hair when facing monitors/TV/bookshelf!)
+        # Head
         hz = hip_z + 0.84
         if facing_back:
             self.box(draw, x - 0.37, y - 0.14, hz, 0.74, 0.64, 0.74, hair)
-            # Tiny hint of neck/skin at bottom rim for crisp silhouette
             self.box(draw, x - 0.16, y + 0.42, hz - 0.04, 0.32, 0.10, 0.10, scale(skin, 0.85))
         else:
             self.box(draw, x - 0.36, y - 0.12, hz, 0.72, 0.62, 0.72, skin)
             self.box(draw, x - 0.39, y - 0.15, hz + 0.44, 0.78, 0.66, 0.32, hair)
-            if fi % 30 != 0:
+            if fi % 28 != 0:
                 self.box(draw, x - 0.18, y + 0.49, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
                 self.box(draw, x + 0.11, y + 0.49, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
 
@@ -514,14 +547,14 @@ class VoxelRoomClean:
         self.box(draw, 12.6, 0.4, 0.0, 2.8, 1.65, 0.66, mix(self.accent, (24, 24, 34), 0.70))
         self.box(draw, 12.6, 0.3, 0.66, 2.8, 0.45, 0.88, mix(self.accent, (24, 24, 34), 0.62))
         self.box(draw, 12.8, 0.06, 2.20, 2.3, 0.14, 1.32, hex_rgb("#111827"))
-        tv_base = self.accent if (action == "controller" and fi % 8 < 4) else hex_rgb("#1d4ed8")
+        tv_base = self.accent if (action == "sofa_chill" and fi % 10 < 5) else hex_rgb("#1d4ed8")
         self.box(draw, 12.9, 0.20, 2.30, 2.1, 0.03, 1.12, mix(tv_base, (10, 12, 20), 0.34), emissive=True)
         # Console tucked beside sofa (zero overlap with seated character!)
         self.box(draw, 12.02, 1.85, 0.0, 0.48, 0.72, 0.32, hex_rgb("#1f2937"))
         self.box(draw, 12.16, 2.55, 0.14, 0.18, 0.04, 0.06, self.accent2, emissive=True)
 
         # --- CHARACTER (pure X-axis smooth seamless loop!) ---
-        self.draw_character(draw, world_x, action, fi)
+        self.draw_character(draw, world_x, action, face, fi)
 
         # Minimal crisp frame border ONLY — zero text badges!
         draw.rounded_rectangle([1, 1, self.w - 2, self.h - 2], radius=12,
@@ -545,7 +578,7 @@ def main() -> None:
     scene = VoxelRoomClean(theme=args.theme, hour=hour, weather=weather, seed=rng.randint(1, 99999))
     timeline = build_random_seamless_timeline(rng)
     frames = [scene.render_frame(i, x, act, face) for i, (x, act, face) in enumerate(timeline)]
-    save_gif(frames, Path(args.out), fps=12)
+    save_gif(frames, Path(args.out), fps=8)
     print(f"Rendered: WIB {hour:02d}:00 | weather={weather} | frames={len(frames)}")
 
 if __name__ == "__main__":
