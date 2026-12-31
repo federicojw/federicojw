@@ -121,26 +121,23 @@
         <text x="0" y="0" class="lbl">Name</text>
         <text x="108" y="0" class="val">Federico Justian Wijono (Fico) · he/him</text>
 
-        <text x="0" y="34" class="lbl">Location</text>
-        <text x="108" y="34" class="val">West Jakarta, Indonesia</text>
+        <text x="0" y="39" class="lbl">Location</text>
+        <text x="108" y="39" class="val">West Jakarta, Indonesia</text>
 
-        <text x="0" y="68" class="lbl">Education</text>
-        <text x="108" y="68" class="val">Master of Computer Science (Master Track) — BINUS</text>
+        <text x="0" y="78" class="lbl">Education</text>
+        <text x="108" y="78" class="val">Master of Computer Science (Master Track) — BINUS</text>
 
-        <text x="0" y="102" class="lbl">Focus</text>
-        <text x="108" y="102" class="val">Frontend Craft · Fullstack · Flutter &amp; Swift</text>
+        <text x="0" y="117" class="lbl">Focus</text>
+        <text x="108" y="117" class="val">Frontend Craft · Fullstack · Flutter</text>
 
-        <text x="0" y="136" class="lbl">Next Target</text>
-        <text x="108" y="136" class="val">Apple Developer Academy — Cohort 2028</text>
+        <text x="0" y="156" class="lbl">Certified</text>
+        <text x="108" y="156" class="val">NVIDIA Deep Learning Fundamentals (2025)</text>
 
-        <text x="0" y="170" class="lbl">Certified</text>
-        <text x="108" y="170" class="val">NVIDIA Deep Learning Fundamentals (2025)</text>
+        <text x="0" y="195" class="lbl">Languages</text>
+        <text x="108" y="195" class="val">Indonesian · English · Mandarin (Basic)</text>
 
-        <text x="0" y="204" class="lbl">Languages</text>
-        <text x="108" y="204" class="val">Indonesian · English · Mandarin (Basic)</text>
-
-        <text x="0" y="238" class="lbl">Outside Code</text>
-        <text x="108" y="238" class="val">BINUS Volleyball Setter · Piano · Stage Lighting &amp; OBS</text>
+        <text x="0" y="234" class="lbl">Outside Code</text>
+        <text x="108" y="234" class="val">BINUS Volleyball Setter · Piano · Stage Lighting &amp; OBS</text>
       </g>
     </g>
 

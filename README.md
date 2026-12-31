@@ -5,7 +5,7 @@
 </a>
 
 <a href="https://federicojw.my.id">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&duration=2500&pause=850&color=EF4444&center=true&vCenter=true&width=640&lines=Ship+fast.+Write+clean.+Stay+sharp.;Master+of+Computer+Science+%40+BINUS+University;Frontend+Craft+%E2%80%A2+Fullstack+Systems+%E2%80%A2+Mobile+Apps" alt="Typing Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=19&duration=2500&pause=850&color=EF4444&center=true&vCenter=true&width=640&lines=Design+first.+Clean+code.+Built+to+last.;Master+of+Computer+Science+%40+BINUS+University;Frontend+Craft+%E2%80%A2+Fullstack+Systems+%E2%80%A2+Mobile+Apps" alt="Typing Subtitle" />
 </a>
 
 <br />
@@ -46,7 +46,6 @@
   <img src="https://img.shields.io/badge/C%20%2F%20C%2B%2B-111111?style=for-the-badge&logo=cplusplus&logoColor=EF4444" alt="C/C++" />
   <img src="https://img.shields.io/badge/C%23%20%2F%20.NET-B91C1C?style=for-the-badge&logo=dotnet&logoColor=white" alt="C#/.NET" />
   <img src="https://img.shields.io/badge/Flutter-111111?style=for-the-badge&logo=flutter&logoColor=EF4444" alt="Flutter" />
-  <img src="https://img.shields.io/badge/Swift-B91C1C?style=for-the-badge&logo=swift&logoColor=white" alt="Swift" />
   <br />
   <img src="https://img.shields.io/badge/PostgreSQL-B91C1C?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Supabase-111111?style=for-the-badge&logo=supabase&logoColor=EF4444" alt="Supabase" />
