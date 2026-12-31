@@ -79,7 +79,7 @@
       <text x="40" y="72" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="3" class="mono">@FEDERICOJW · BINUS UNIVERSITY</text>
       <text x="40" y="132" font-size="46" font-weight="300" letter-spacing="2.5" fill="#ffffff" class="sans">FEDERICO JUSTIAN</text>
       <text x="40" y="178" font-size="46" font-weight="700" letter-spacing="2.5" fill="#ffffff" class="sans">WIJONO</text>
-      <text x="40" y="212" font-size="16" font-weight="500" fill="#cbd5e1" class="sans">Software Engineer · Fullstack · Web Dev</text>
+      <text x="40" y="212" font-size="16" font-weight="500" fill="#cbd5e1" class="sans">Software Engineer · Fullstack · Web &amp; Mobile</text>
 
       <!-- Status Pills -->
       <g transform="translate(40, 228)">
