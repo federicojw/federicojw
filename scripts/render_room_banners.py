@@ -111,7 +111,7 @@ def build_random_seamless_timeline(rng: random.Random) -> List[Tuple[float, str,
                 timeline.append((STATION_X["desk"], "game_pc", 1))
         elif curr == "sofa":
             for _ in range(60):
-                timeline.append((STATION_X["sofa"], "sofa_chill", 1))
+                timeline.append((STATION_X["sofa"], "pushup", -1))
 
         # Smooth, relaxed walk segment from curr -> nxt
         x0 = STATION_X[curr]
@@ -344,6 +344,40 @@ class VoxelRoomClean:
                 zp = self.proj(1.5 + zi * 0.26, 1.3, 1.65 + off * 0.042)
                 zc = mix(self.wall_lit, (248, 250, 252), max(0.25, 1.0 - off / 30.0))
                 draw.text((zp[0], zp[1]), "z" if zi < 2 else "Z", fill=zc)
+            return
+
+        # ------------------------------------------------------------------
+        # WORKOUT: SIDE-PROFILE PUSH-UPS (in front of sofa on workout mat!)
+        # ------------------------------------------------------------------
+        if action == "pushup":
+            y_mat = 2.55
+            # Thin dark workout mat with subtle crimson border
+            self.box(draw, x - 1.25, y_mat - 0.30, 0.00, 2.50, 0.90, 0.06, hex_rgb("#1e1b24"))
+            self.box(draw, x - 1.20, y_mat - 0.25, 0.05, 2.40, 0.80, 0.02, scale(self.accent, 0.65))
+
+            # Smooth sinusoidal push-up motion (0.0 = down, 1.0 = up)
+            p_up = 0.5 + 0.5 * math.sin(fi * 0.42)
+            body_z = 0.30 + p_up * 0.30
+            arm_h = 0.28 + p_up * 0.30
+
+            # Shoes planted on right side
+            self.box(draw, x + 0.72, y_mat + 0.02, 0.06, 0.24, 0.32, 0.26, shoe)
+            # Horizontal legs (angled slightly up with torso)
+            self.box(draw, x + 0.14, y_mat + 0.02, 0.18 + p_up * 0.14, 0.64, 0.30, 0.26, pants)
+            # Horizontal hoodie torso
+            self.box(draw, x - 0.54, y_mat - 0.02, body_z, 0.72, 0.38, 0.34, self.hoodie)
+            self.box(draw, x - 0.32, y_mat + 0.34, body_z + 0.12, 0.18, 0.04, 0.12, self.accent, emissive=True)
+            # Supporting arms bending vertically straight onto the mat!
+            self.box(draw, x - 0.46, y_mat + 0.10, 0.06, 0.16, 0.18, arm_h, scale(self.hoodie, 1.08))
+            self.box(draw, x - 0.48, y_mat + 0.08, 0.04, 0.20, 0.20, 0.08, skin)
+            # Head facing left (looking down toward the mat)
+            self.box(draw, x - 1.04, y_mat - 0.06, body_z + 0.06, 0.54, 0.46, 0.50, skin)
+            self.box(draw, x - 1.06, y_mat - 0.08, body_z + 0.36, 0.58, 0.50, 0.22, hair)
+            self.box(draw, x - 0.88, y_mat - 0.08, body_z + 0.10, 0.40, 0.50, 0.28, hair)
+            # Tiny floating effort/sweat drop near forehead on the push-up!
+            if p_up > 0.72:
+                dp = self.proj(x - 1.12, y_mat + 0.12, body_z + 0.52 + (p_up - 0.72) * 0.5)
+                draw.ellipse([dp[0] - 2, dp[1] - 3, dp[0] + 2, dp[1] + 2], fill=hex_rgb("#38bdf8"))
             return
 
         # Position refinements for seated / standing / open-aisle walking
@@ -603,7 +637,7 @@ class VoxelRoomClean:
         self.box(draw, 12.6, 0.4, 0.0, 2.8, 1.65, 0.66, mix(self.accent, (24, 24, 34), 0.70))
         self.box(draw, 12.6, 0.3, 0.66, 2.8, 0.45, 0.88, mix(self.accent, (24, 24, 34), 0.62))
         self.box(draw, 12.8, 0.06, 2.20, 2.3, 0.14, 1.32, hex_rgb("#111827"))
-        tv_base = self.accent if (action == "sofa_chill" and fi % 10 < 5) else hex_rgb("#1d4ed8")
+        tv_base = self.accent if (action == "pushup" and fi % 10 < 5) else hex_rgb("#1d4ed8")
         self.box(draw, 12.9, 0.20, 2.30, 2.1, 0.03, 1.12, mix(tv_base, (10, 12, 20), 0.34), emissive=True)
         # Console tucked beside sofa (zero overlap with seated character!)
         self.box(draw, 12.02, 1.85, 0.0, 0.48, 0.72, 0.32, hex_rgb("#1f2937"))
