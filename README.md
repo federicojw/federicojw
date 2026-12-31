@@ -1,7 +1,13 @@
 <div align="center">
 
 <a href="https://federicojw.my.id">
-  <img src="https://raw.githubusercontent.com/federicojw/federicojw/main/assets/room-demos/room-live-preview.gif" width="100%" alt="Federico Justian Wijono — 3D Voxel Room" />
+  <img src="https://raw.githubusercontent.com/federicojw/federicojw/output/room-live.gif" width="100%" alt="Federico Justian Wijono — 3D Voxel Room" />
+</a>
+
+<br />
+
+<a href="https://federicojw.my.id">
+  <img src="./assets/header-crimson-binary.svg" width="100%" alt="Federico Justian Wijono" />
 </a>
 
 <br />

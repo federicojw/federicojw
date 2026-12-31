@@ -378,36 +378,52 @@ class VoxelRoomClean:
             self.box(draw, x - 0.22 + leg_swing, y, 0.00, 0.22, 0.36, 0.16, shoe)
             self.box(draw, x + 0.02 - leg_swing, y, 0.00, 0.22, 0.36, 0.16, shoe)
 
-        # Hoodie torso + glowing chest emblem
+        # Hoodie torso
         self.box(draw, x - 0.32, y - 0.08, hip_z, 0.64, 0.44, 0.82, self.hoodie)
-        self.box(draw, x - 0.10, y + 0.35, hip_z + 0.36, 0.20, 0.04, 0.20, self.accent, emissive=True)
+        facing_back = action in ("read", "code", "game_pc", "controller")
+        if facing_back:
+            # Back of hoodie: folded hood collar + subtle crimson spine accent
+            self.box(draw, x - 0.24, y + 0.34, hip_z + 0.64, 0.48, 0.08, 0.16, scale(self.hoodie, 0.78))
+            self.box(draw, x - 0.07, y + 0.35, hip_z + 0.34, 0.14, 0.03, 0.16, scale(self.accent, 0.85), emissive=True)
+        else:
+            # Front chest emblem when walking
+            self.box(draw, x - 0.10, y + 0.35, hip_z + 0.36, 0.20, 0.04, 0.20, self.accent, emissive=True)
 
         # Arms + action props
         if action == "read":
-            self.box(draw, x - 0.40, y + 0.12, hip_z + 0.28, 0.16, 0.34, 0.22, self.hoodie)
-            self.box(draw, x + 0.24, y + 0.12, hip_z + 0.28, 0.16, 0.34, 0.22, self.hoodie)
-            self.box(draw, x - 0.28, y + 0.42, hip_z + 0.30, 0.56, 0.18, 0.32, hex_rgb("#f8fafc"))
-            self.box(draw, x - 0.01, y + 0.42, hip_z + 0.30, 0.04, 0.20, 0.32, hex_rgb("#94a3b8"))
+            # Facing bookshelf, holding open book gently toward shelf
+            self.box(draw, x - 0.40, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
+            self.box(draw, x + 0.24, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
+            self.box(draw, x - 0.26, y - 0.36, hip_z + 0.32, 0.52, 0.14, 0.28, hex_rgb("#f8fafc"))
         elif action in ("code", "game_pc"):
+            # Arms reaching forward onto the desk keyboard (toward back wall!)
             typing = 0.045 * math.sin(fi * 1.1)
-            self.box(draw, x - 0.36, y - 0.20, hip_z + 0.36 + typing, 0.18, 0.28, 0.18, skin)
-            self.box(draw, x + 0.20, y - 0.20, hip_z + 0.36 - typing, 0.18, 0.28, 0.18, skin)
+            self.box(draw, x - 0.38, y - 0.36, hip_z + 0.36 + typing, 0.16, 0.36, 0.18, self.hoodie)
+            self.box(draw, x + 0.22, y - 0.36, hip_z + 0.36 - typing, 0.16, 0.36, 0.18, self.hoodie)
+            self.box(draw, x - 0.34, y - 0.48, hip_z + 0.36 + typing, 0.14, 0.14, 0.14, skin)
+            self.box(draw, x + 0.20, y - 0.48, hip_z + 0.36 - typing, 0.14, 0.14, 0.14, skin)
         elif action == "controller":
-            self.box(draw, x - 0.24, y + 0.34, hip_z + 0.32, 0.50, 0.22, 0.16, hex_rgb("#111827"))
-            led = self.accent if fi % 8 < 4 else hex_rgb("#38bdf8")
-            self.box(draw, x - 0.06, y + 0.54, hip_z + 0.37, 0.12, 0.05, 0.06, led, emissive=True)
+            # Facing the wall TV while holding glowing controller in front of him
+            self.box(draw, x - 0.38, y - 0.26, hip_z + 0.28, 0.16, 0.30, 0.18, self.hoodie)
+            self.box(draw, x + 0.22, y - 0.26, hip_z + 0.28, 0.16, 0.30, 0.18, self.hoodie)
+            self.box(draw, x - 0.20, y - 0.36, hip_z + 0.28, 0.42, 0.14, 0.14, hex_rgb("#111827"))
         else:
             arm_sw = -leg_swing * 0.85
             self.box(draw, x - 0.48 + arm_sw, y, hip_z + 0.16, 0.16, 0.28, 0.62, self.hoodie)
             self.box(draw, x + 0.32 - arm_sw, y, hip_z + 0.16, 0.16, 0.28, 0.62, self.hoodie)
 
-        # Head + hair + blinking eyes
+        # Head + hair (full back-of-head hair when facing monitors/TV/bookshelf!)
         hz = hip_z + 0.84
-        self.box(draw, x - 0.36, y - 0.12, hz, 0.72, 0.62, 0.72, skin)
-        self.box(draw, x - 0.39, y - 0.15, hz + 0.44, 0.78, 0.66, 0.32, hair)
-        if fi % 30 != 0:
-            self.box(draw, x - 0.18, y + 0.49, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
-            self.box(draw, x + 0.11, y + 0.49, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
+        if facing_back:
+            self.box(draw, x - 0.37, y - 0.14, hz, 0.74, 0.64, 0.74, hair)
+            # Tiny hint of neck/skin at bottom rim for crisp silhouette
+            self.box(draw, x - 0.16, y + 0.42, hz - 0.04, 0.32, 0.10, 0.10, scale(skin, 0.85))
+        else:
+            self.box(draw, x - 0.36, y - 0.12, hz, 0.72, 0.62, 0.72, skin)
+            self.box(draw, x - 0.39, y - 0.15, hz + 0.44, 0.78, 0.66, 0.32, hair)
+            if fi % 30 != 0:
+                self.box(draw, x - 0.18, y + 0.49, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
+                self.box(draw, x + 0.11, y + 0.49, hz + 0.22, 0.09, 0.03, 0.12, hex_rgb("#0f172a"), emissive=True)
 
         # Glowing headset when gaming on PC
         if action == "game_pc":
