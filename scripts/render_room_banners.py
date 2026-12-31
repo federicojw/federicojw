@@ -90,27 +90,27 @@ def build_random_seamless_timeline(rng: random.Random) -> List[Tuple[float, str,
     route = ["bed"] + others + ["bed"]
 
     timeline: List[Tuple[float, str, int]] = []
-    # Relaxed strolling speed @ 8 fps (~2.2 world units/sec)
-    speed_per_frame = 0.28
+    # Relaxed strolling speed @ 12 fps (~2.4 world units/sec)
+    speed_per_frame = 0.20
 
     for idx in range(len(route) - 1):
         curr = route[idx]
         nxt = route[idx + 1]
 
-        # Stay & perform station action calmly for 5–6 seconds (40–48 frames @ 8fps)
+        # Stay & perform station action calmly for ~5 seconds (60 frames @ 12fps)
         if curr == "bed":
-            for _ in range(48):
+            for _ in range(60):
                 timeline.append((STATION_X["bed"], "sleep", 1))
         elif curr == "bookshelf":
-            for _ in range(48):
+            for _ in range(60):
                 timeline.append((STATION_X["bookshelf"], "read", 1))
         elif curr == "desk":
-            for _ in range(48):
+            for _ in range(60):
                 timeline.append((STATION_X["desk"], "code", 1))
-            for _ in range(44):
+            for _ in range(60):
                 timeline.append((STATION_X["desk"], "game_pc", 1))
         elif curr == "sofa":
-            for _ in range(48):
+            for _ in range(60):
                 timeline.append((STATION_X["sofa"], "sofa_chill", 1))
 
         # Smooth, relaxed walk segment from curr -> nxt
@@ -346,13 +346,15 @@ class VoxelRoomClean:
                 draw.text((zp[0], zp[1]), "z" if zi < 2 else "Z", fill=zc)
             return
 
-        # Position refinements for seated / standing stations
+        # Position refinements for seated / standing / open-aisle walking
         if action in ("code", "game_pc"):
-            y = 1.68
+            y = 1.98
         elif action == "sofa_chill":
-            y = 1.38
+            y = 1.12
         elif action == "read":
-            y = 1.66
+            y = 1.56
+        elif action == "walk":
+            y = 2.68  # Open floor aisle in front of chair & desk — zero clipping!
 
         # Floor contact shadow
         sp = self.proj(x, y + 0.22, 0.01)
@@ -436,11 +438,12 @@ class VoxelRoomClean:
             self.box(draw, x + 0.24, y - 0.24, hip_z + 0.28, 0.16, 0.32, 0.20, self.hoodie)
             self.box(draw, x - 0.26, y - 0.36, hip_z + 0.32, 0.52, 0.14, 0.28, hex_rgb("#f8fafc"))
         elif action in ("code", "game_pc"):
-            typing = 0.045 * math.sin(fi * 1.1)
-            self.box(draw, x - 0.38, y - 0.36, hip_z + 0.36 + typing, 0.16, 0.36, 0.18, self.hoodie)
-            self.box(draw, x + 0.22, y - 0.36, hip_z + 0.36 - typing, 0.16, 0.36, 0.18, self.hoodie)
-            self.box(draw, x - 0.34, y - 0.48, hip_z + 0.36 + typing, 0.14, 0.14, 0.14, skin)
-            self.box(draw, x + 0.20, y - 0.48, hip_z + 0.36 - typing, 0.14, 0.14, 0.14, skin)
+            # Arms raised forward onto the desk keyboard (top of desk z=1.54!)
+            typing = 0.04 * math.sin(fi * 1.0)
+            self.box(draw, x - 0.40, y - 0.36, 1.48 + typing, 0.16, 0.38, 0.18, self.hoodie)
+            self.box(draw, x + 0.24, y - 0.36, 1.48 - typing, 0.16, 0.38, 0.18, self.hoodie)
+            self.box(draw, x - 0.36, y - 0.50, 1.52 + typing, 0.14, 0.16, 0.10, skin)
+            self.box(draw, x + 0.22, y - 0.50, 1.52 - typing, 0.14, 0.16, 0.10, skin)
         elif action == "sofa_chill":
             # Arms resting casually on sofa/lap — super relaxed!
             self.box(draw, x - 0.46, y + 0.02, hip_z + 0.14, 0.16, 0.34, 0.52, self.hoodie)
@@ -535,13 +538,19 @@ class VoxelRoomClean:
         self.box(draw, 9.75, 0.50, 1.54, 1.35, 0.14, 1.02, hex_rgb("#111827"))
         self.box(draw, 9.82, 0.63, 1.62, 1.21, 0.03, 0.86, hex_rgb("#0f172a"), emissive=True)
         self.box(draw, 9.95, 0.66, 1.90, 0.90, 0.02, 0.42, mix(self.accent, (15, 23, 42), 0.35), emissive=True)
+        # Mechanical keyboard & mouse on desk right in front of chair
+        self.box(draw, 8.85, 1.32, 1.54, 1.32, 0.38, 0.06, hex_rgb("#1f2937"))
+        kb_glow = self.accent if action == "game_pc" else hex_rgb("#38bdf8")
+        self.box(draw, 8.95, 1.40, 1.59, 1.12, 0.20, 0.02, kb_glow, emissive=True)
+        self.box(draw, 10.35, 1.44, 1.54, 0.18, 0.22, 0.06, hex_rgb("#1f2937"))
+
         # PC Tower
         self.box(draw, 11.15, 0.42, 1.54, 0.54, 1.0, 1.25, hex_rgb("#111827"))
         self.box(draw, 11.24, 1.40, 1.72, 0.36, 0.04, 0.36, self.accent, emissive=True)
 
-        # Desk chair backrest behind character slot (clean, never blocks feet!)
-        self.box(draw, 9.02, 1.22, 0.0, 1.06, 0.88, 0.62, hex_rgb("#1e2430"))
-        self.box(draw, 9.08, 1.18, 0.62, 0.94, 0.14, 0.72, scale(self.accent, 0.55))
+        # Ergo/Gaming chair base + seat (faces the desk monitors at -Y!)
+        self.box(draw, 9.02, 1.66, 0.0, 1.06, 0.78, 0.62, hex_rgb("#1e2430"))
+        self.box(draw, 9.08, 1.70, 0.62, 0.94, 0.72, 0.08, hex_rgb("#2a3242"))
 
         # --- GAMING SOFA + TV (right — console tucked cleanly on floor left-side!) ---
         self.box(draw, 12.6, 0.4, 0.0, 2.8, 1.65, 0.66, mix(self.accent, (24, 24, 34), 0.70))
@@ -553,8 +562,20 @@ class VoxelRoomClean:
         self.box(draw, 12.02, 1.85, 0.0, 0.48, 0.72, 0.32, hex_rgb("#1f2937"))
         self.box(draw, 12.16, 2.55, 0.14, 0.18, 0.04, 0.06, self.accent2, emissive=True)
 
+        # Proper Z-order for chair backrest (at camera side y=2.36 so chair faces PC!):
+        # - If walking in front (y=2.68): draw backrest BEFORE character
+        # - If seated at PC (y=1.98): draw backrest AFTER character so back rests on it!
+        if action not in ("code", "game_pc"):
+            self.box(draw, 9.08, 2.34, 0.64, 0.94, 0.14, 0.82, hex_rgb("#1b202b"))
+            self.box(draw, 9.16, 2.46, 1.34, 0.78, 0.04, 0.10, self.accent, emissive=True)
+
         # --- CHARACTER (pure X-axis smooth seamless loop!) ---
         self.draw_character(draw, world_x, action, face, fi)
+
+        if action in ("code", "game_pc"):
+            # Backrest drawn behind character's back (camera side) with crimson top trim!
+            self.box(draw, 9.10, 2.36, 0.64, 0.90, 0.12, 0.68, hex_rgb("#1b202b"))
+            self.box(draw, 9.18, 2.46, 1.22, 0.74, 0.04, 0.09, self.accent, emissive=True)
 
         # Minimal crisp frame border ONLY — zero text badges!
         draw.rounded_rectangle([1, 1, self.w - 2, self.h - 2], radius=12,
@@ -578,7 +599,7 @@ def main() -> None:
     scene = VoxelRoomClean(theme=args.theme, hour=hour, weather=weather, seed=rng.randint(1, 99999))
     timeline = build_random_seamless_timeline(rng)
     frames = [scene.render_frame(i, x, act, face) for i, (x, act, face) in enumerate(timeline)]
-    save_gif(frames, Path(args.out), fps=8)
+    save_gif(frames, Path(args.out), fps=12)
     print(f"Rendered: WIB {hour:02d}:00 | weather={weather} | frames={len(frames)}")
 
 if __name__ == "__main__":
