@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://federicojw.my.id">
-  <img src="https://raw.githubusercontent.com/federicojw/federicojw/main/assets/room-demos/room-04-pixel-studio-crimson.gif" width="100%" alt="2.5D Pixel Studio — Crimson Dark (Badai/Petir WIB)" />
+  <img src="https://raw.githubusercontent.com/federicojw/federicojw/main/assets/room-demos/room-01-voxel-3d-crimson.gif" width="100%" alt="3D Voxel Room — Crimson Dark (Malam + Hujan WIB)" />
 </a>
 
 <br />
