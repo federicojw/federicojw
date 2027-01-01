@@ -101,13 +101,13 @@ def render_streak_svg(total: int, first_date: str, longest: int, s_date: str, e_
       <text x="0" y="150" font-size="12" fill="#a1a1aa" class="mono">{total_range}</text>
     </g>
     <g transform="translate(566, 0)" text-anchor="middle">
-      <g transform="translate(-14, 18)">
+      <text x="-12" y="98" font-size="48" font-weight="800" fill="#ffffff" class="sans">{longest}</text>
+      <g transform="translate(18, 60)">
         <path class="fl1" d="M14 0 C22 10, 28 18, 26 27 C25 33, 20 36, 14 36 C8 36, 3 33, 2 27 C0 18, 6 10, 14 0 Z" fill="url(#flameOuter)" />
         <path class="fl2" d="M14 13 C18 19, 20 24, 19 29 C18 33, 16 34, 14 34 C12 34, 10 33, 9 29 C8 24, 10 19, 14 13 Z" fill="url(#flameInner)" />
       </g>
-      <text x="0" y="106" font-size="48" font-weight="800" fill="#ffffff" class="sans">{longest}</text>
-      <text x="0" y="134" font-size="15" font-weight="700" fill="#fb923c" class="sans">Longest Streak</text>
-      <text x="0" y="154" font-size="12" fill="#a1a1aa" class="mono">{streak_range}</text>
+      <text x="0" y="128" font-size="15" font-weight="700" fill="#fb923c" class="sans">Longest Streak</text>
+      <text x="0" y="150" font-size="12" fill="#a1a1aa" class="mono">{streak_range}</text>
     </g>
     <rect x="1.5" y="1.5" width="757" height="187" rx="13" fill="none" stroke="#ef4444" stroke-opacity="0.34" stroke-width="1.5" />
     <rect x="1.5" y="1.5" width="757" height="187" rx="13" fill="none" stroke="url(#fireBorder)" stroke-width="2.6" stroke-linecap="round" class="trace" />
