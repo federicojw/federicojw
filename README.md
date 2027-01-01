@@ -77,20 +77,6 @@
   <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=federicojw&bg_color=0a0a0a&color=f5f5f5&line=ef4444&point=ffffff&area=true&area_color=7f1d1d&hide_border=true" alt="Activity Graph" />
 </p>
 
-<img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
-
-<!-- ENDORSE_START -->
-<p align="center">
-  <a href="https://github.com/federicojw/federicojw/issues/new?title=endorse%3A+TypeScript&body=Click+%22Create%22+to+endorse+TypeScript!"><img src="https://img.shields.io/badge/%2B1_TypeScript-1-B91C1C?style=for-the-badge&logo=typescript&logoColor=white&labelColor=111111" alt="Endorse TypeScript" /></a>
-  <a href="https://github.com/federicojw/federicojw/issues/new?title=endorse%3A+React&body=Click+%22Create%22+to+endorse+React!"><img src="https://img.shields.io/badge/%2B1_React-1-B91C1C?style=for-the-badge&logo=react&logoColor=EF4444&labelColor=111111" alt="Endorse React" /></a>
-  <a href="https://github.com/federicojw/federicojw/issues/new?title=endorse%3A+Fullstack&body=Click+%22Create%22+to+endorse+Fullstack!"><img src="https://img.shields.io/badge/%2B1_Fullstack-1-B91C1C?style=for-the-badge&logo=nodedotjs&logoColor=EF4444&labelColor=111111" alt="Endorse Fullstack" /></a>
-  <a href="https://github.com/federicojw/federicojw/issues/new?title=endorse%3A+UI_Craft&body=Click+%22Create%22+to+endorse+UI+Craft!"><img src="https://img.shields.io/badge/%2B1_UI_Craft-1-B91C1C?style=for-the-badge&logo=tailwindcss&logoColor=EF4444&labelColor=111111" alt="Endorse UI Craft" /></a>
-  <a href="https://github.com/federicojw/federicojw/issues/new?title=endorse%3A+Mobile&body=Click+%22Create%22+to+endorse+Mobile!"><img src="https://img.shields.io/badge/%2B1_Mobile-1-B91C1C?style=for-the-badge&logo=flutter&logoColor=EF4444&labelColor=111111" alt="Endorse Mobile" /></a>
-</p>
-<!-- ENDORSE_END -->
-
-<br />
-
 <a href="https://federicojw.my.id">
   <img src="./assets/footer-crimson-binary.svg" width="100%" alt="Federico Justian Wijono Footer" />
 </a>
