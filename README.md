@@ -84,12 +84,12 @@
 
 <br />
 
-<a href="https://federicojw.my.id">
-  <img src="./assets/footer-crimson-binary.svg" width="100%" alt="Federico Justian Wijono Footer" />
-</a>
+<img src="https://raw.githubusercontent.com/federicojw/federicojw/output/night-city-crimson.svg" width="100%" alt="Night City — Contribution Skyline" />
 
 <br />
 
-<img src="https://raw.githubusercontent.com/federicojw/federicojw/output/night-city-crimson.svg" width="100%" alt="Night City — Contribution Skyline" />
+<a href="https://federicojw.my.id">
+  <img src="./assets/footer-crimson-binary.svg" width="100%" alt="Federico Justian Wijono Footer" />
+</a>
 
 </div>
