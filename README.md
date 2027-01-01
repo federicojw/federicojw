@@ -24,15 +24,11 @@
 <a href="mailto:federicojwwork@gmail.com"><img src="https://img.shields.io/badge/EMAIL-B91C1C?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 <img src="https://komarev.com/ghpvc/?username=federicojw&style=for-the-badge&color=111111&label=VIEWS" alt="Views" />
 
-<br /><br />
+<br />
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
 
-<br /><br />
-
 <img src="./assets/about-values-crimson.svg" width="100%" alt="About Me and What I Value" />
-
-<br /><br />
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
 
@@ -65,8 +61,6 @@
   <img src="https://img.shields.io/badge/GitHub_Actions-111111?style=for-the-badge&logo=githubactions&logoColor=EF4444" alt="GitHub Actions" />
 </p>
 
-<br />
-
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
 
 ### GitHub Activity
@@ -83,15 +77,7 @@
   <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=federicojw&bg_color=0a0a0a&color=f5f5f5&line=ef4444&point=ffffff&area=true&area_color=7f1d1d&hide_border=true" alt="Activity Graph" />
 </p>
 
-<br />
-
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
-
-### Endorse a Skill
-
-<sub>Click any badge below to add +1 (auto-updates via GitHub Actions)</sub>
-
-<br /><br />
 
 <!-- ENDORSE_START -->
 <p align="center">
