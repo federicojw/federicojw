@@ -90,6 +90,6 @@
 
 <br />
 
-<img src="./assets/solar-system-crimson.svg" width="100%" alt="Solar System — Languages & Repos" />
+<img src="./assets/night-city-crimson.svg" width="100%" alt="Night City — Contribution Skyline" />
 
 </div>
