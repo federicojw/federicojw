@@ -70,12 +70,19 @@
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=federicojw&background=0a0a0a&border=27272a&stroke=ef4444&ring=ef4444&fire=ef4444&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=ef4444&sideLabels=d4d4d8&dates=a1a1aa" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=federicojw&background=0a0a0a&border=27272a&stroke=ef4444&ring=ef4444&fire=ef4444&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=ef4444&sideLabels=d4d4d8&dates=a1a1aa&hide_current_streak=true" alt="GitHub Streak" />
 </p>
 
+<img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
+
+### Featured Projects
+
 <p align="center">
-  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=federicojw&bg_color=0a0a0a&color=f5f5f5&line=ef4444&point=ffffff&area=true&area_color=7f1d1d&hide_border=true" alt="Activity Graph" />
+  <a href="https://github.com/federicojw/federicojw-portfolio"><img src="./assets/project-portfolio-crimson.svg" width="49%" alt="federicojw-portfolio" /></a>
+  <a href="https://github.com/federicojw/percava-website"><img src="./assets/project-percava-crimson.svg" width="49%" alt="percava-website" /></a>
 </p>
+
+<br />
 
 <a href="https://federicojw.my.id">
   <img src="./assets/footer-crimson-binary.svg" width="100%" alt="Federico Justian Wijono Footer" />
