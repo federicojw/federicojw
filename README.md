@@ -70,7 +70,7 @@
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=federicojw&background=0a0a0a&border=27272a&stroke=ef4444&ring=ef4444&fire=ef4444&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=ef4444&sideLabels=d4d4d8&dates=a1a1aa&hide_current_streak=true" alt="GitHub Streak" />
+  <img src="./assets/streak-crimson-fire.svg" width="90%" alt="GitHub Streak" />
 </p>
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
@@ -87,5 +87,9 @@
 <a href="https://federicojw.my.id">
   <img src="./assets/footer-crimson-binary.svg" width="100%" alt="Federico Justian Wijono Footer" />
 </a>
+
+<br />
+
+<img src="./assets/solar-system-crimson.svg" width="100%" alt="Solar System — Languages & Repos" />
 
 </div>
