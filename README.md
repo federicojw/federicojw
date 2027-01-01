@@ -70,7 +70,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/streak-crimson-fire.svg" width="90%" alt="GitHub Streak" />
+  <img src="https://raw.githubusercontent.com/federicojw/federicojw/output/streak-crimson-fire.svg" width="90%" alt="GitHub Streak" />
 </p>
 
 <img src="./assets/divider-crimson-scan.svg" width="100%" alt="Divider" />
@@ -90,6 +90,6 @@
 
 <br />
 
-<img src="./assets/night-city-crimson.svg" width="100%" alt="Night City — Contribution Skyline" />
+<img src="https://raw.githubusercontent.com/federicojw/federicojw/output/night-city-crimson.svg" width="100%" alt="Night City — Contribution Skyline" />
 
 </div>
