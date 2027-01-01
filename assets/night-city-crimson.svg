@@ -18,11 +18,11 @@
       .tw { animation: ncTw 3s ease-in-out infinite; }
       .win { animation: ncWin 2.8s ease-in-out infinite; }
       .moonGlow { animation: ncMoonP 4.5s ease-in-out infinite; }
-      .tower { transform-box: fill-box; transform-origin: center bottom; animation: ncRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .tower { transform-box: fill-box; transform-origin: center bottom; animation: ncWave 4.6s ease-in-out infinite; }
       @keyframes ncTw { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.2; } }
       @keyframes ncWin { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.28; } }
       @keyframes ncMoonP { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.6; } }
-      @keyframes ncRise { from { transform: scaleY(0); opacity: 0.15; } to { transform: scaleY(1); opacity: 1; } }
+      @keyframes ncWave { 0%, 100% { transform: scaleY(0.25); opacity: 0.72; } 50% { transform: scaleY(1.0); opacity: 1; } }
     </style>
   </defs>
   <g clip-path="url(#ncClip)">
