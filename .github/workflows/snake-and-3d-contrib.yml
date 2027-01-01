@@ -27,9 +27,9 @@ jobs:
             dist/snake-cyber.svg?color_snake=#38bdf8&color_dots=#161b22,#1e293b,#1d4ed8,#7aa2f7,#bb9af7
 
       - name: Publish SVGs to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: output
+          publish_dir: dist
+          keep_files: true
